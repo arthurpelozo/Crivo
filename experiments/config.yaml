@@ -1,0 +1,12 @@
+# Everything that affects a number in results/ is here.
+corpus:
+  url: https://github.com/lplnufpi/essay-br        # MIT licence, Marinho, Anchieta and Moura (2022), doi:10.5753/jidm.2022.2340
+  commit: 6893e21b1066180a23666292c78d3c474f01814a
+  file: extended-corpus/extended_essay-br.csv
+seed: 20261223
+test_share_of_topics: 0.2        # whole essay topics are held out, so the grader meets topics it has never seen
+folds: 5                         # grouped by topic, inside the training topics
+ridge_alphas: [1, 3, 10, 30, 100]
+word_ngrams: {range: [1, 2], min_df: 5, max_features: 60000}
+char_ngrams: {range: [3, 5], min_df: 10, max_features: 60000}
+bootstrap_draws: 2000
