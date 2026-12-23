@@ -1,0 +1,53 @@
+id: enem-2024-paraphrase
+title: Redação do ENEM, cinco competências
+language: pt-BR
+genre: texto dissertativo-argumentativo em prosa, até 30 linhas
+source: >-
+  Descritores reescritos com base na matriz de referência pública do INEP para a redação do ENEM.
+  Para uso oficial, substitua pelos descritores da cartilha do participante do ano correspondente.
+criteria:
+  - id: c1
+    name: Domínio da escrita formal da língua portuguesa
+    levels:
+      - {points: 0, descriptor: "Não demonstra domínio da escrita formal."}
+      - {points: 40, descriptor: "Domínio precário: desvios graves, frequentes e variados de gramática e de registro."}
+      - {points: 80, descriptor: "Domínio insuficiente: muitos desvios de gramática, de registro e de convenções da escrita."}
+      - {points: 120, descriptor: "Domínio mediano: alguns desvios de gramática e de convenções da escrita."}
+      - {points: 160, descriptor: "Bom domínio: poucos desvios, que não se repetem."}
+      - {points: 200, descriptor: "Excelente domínio: desvios raros, que aparecem como exceção, e estrutura sintática segura."}
+  - id: c2
+    name: Compreensão do tema e do gênero, com repertório
+    levels:
+      - {points: 0, descriptor: "Foge do tema ou não escreve um texto dissertativo-argumentativo."}
+      - {points: 40, descriptor: "Apenas tangencia o tema, ou mostra domínio precário do gênero, com traços de outros tipos de texto."}
+      - {points: 80, descriptor: "Desenvolve o tema copiando os textos motivadores ou com estrutura incompleta: falta tese, argumentação ou conclusão."}
+      - {points: 120, descriptor: "Desenvolve o tema com argumentação previsível e tese, argumentos e conclusão em nível mediano."}
+      - {points: 160, descriptor: "Desenvolve o tema com argumentação consistente e estrutura completa e bem organizada."}
+      - {points: 200, descriptor: "Desenvolve o tema com argumentação consistente apoiada em repertório sociocultural pertinente e usado a favor da tese."}
+  - id: c3
+    name: Seleção e organização dos argumentos em defesa de um ponto de vista
+    levels:
+      - {points: 0, descriptor: "Reúne informações sem relação com o tema e sem defender um ponto de vista."}
+      - {points: 40, descriptor: "Informações pouco relacionadas ao tema ou incoerentes, sem ponto de vista."}
+      - {points: 80, descriptor: "Informações ligadas ao tema, mas desorganizadas, contraditórias ou limitadas aos textos motivadores."}
+      - {points: 120, descriptor: "Informações ligadas ao tema, pouco organizadas ou limitadas aos textos motivadores, em defesa de um ponto de vista."}
+      - {points: 160, descriptor: "Informações organizadas, com sinais de autoria, em defesa de um ponto de vista."}
+      - {points: 200, descriptor: "Informações consistentes e bem organizadas, com autoria, em um projeto de texto claro que sustenta o ponto de vista."}
+  - id: c4
+    name: Coesão
+    levels:
+      - {points: 0, descriptor: "As partes do texto não se articulam."}
+      - {points: 40, descriptor: "Articulação precária entre as partes."}
+      - {points: 80, descriptor: "Articulação insuficiente: muitas inadequações e poucos recursos coesivos."}
+      - {points: 120, descriptor: "Articulação mediana: algumas inadequações e recursos pouco variados."}
+      - {points: 160, descriptor: "Boa articulação: poucas inadequações e recursos variados."}
+      - {points: 200, descriptor: "Articulação segura entre frases e parágrafos, com recursos coesivos variados e bem usados."}
+  - id: c5
+    name: Proposta de intervenção que respeita os direitos humanos
+    levels:
+      - {points: 0, descriptor: "Não apresenta proposta, ou a proposta não se relaciona ao tema ou desrespeita os direitos humanos."}
+      - {points: 40, descriptor: "Proposta vaga, precária ou ligada apenas ao assunto geral."}
+      - {points: 80, descriptor: "Proposta insuficiente, ligada ao tema, mas desligada da discussão feita no texto."}
+      - {points: 120, descriptor: "Proposta mediana, ligada ao tema e articulada à discussão."}
+      - {points: 160, descriptor: "Proposta bem elaborada, ligada ao tema e articulada à discussão, com um elemento ainda incompleto."}
+      - {points: 200, descriptor: "Proposta completa e detalhada (quem age, o que faz, por que meio, com que efeito), articulada à discussão."}

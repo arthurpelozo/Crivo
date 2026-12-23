@@ -1,0 +1,18 @@
+id: research-question
+title: Research question for a first project
+language: en
+genre: one-paragraph research proposal by a secondary-school student
+source: Example rubric written for this repository.
+criteria:
+  - id: question
+    name: A question that can be answered
+    levels:
+      - {points: 0, descriptor: "No question, only a topic."}
+      - {points: 1, descriptor: "A question, too broad to answer in one project."}
+      - {points: 2, descriptor: "A specific question that names what will be compared or measured."}
+  - id: evidence
+    name: A plan to answer it
+    levels:
+      - {points: 0, descriptor: "No data or method mentioned."}
+      - {points: 1, descriptor: "Data or a method mentioned, without saying how they answer the question."}
+      - {points: 2, descriptor: "Data and method that could answer the question, and what each possible result would mean."}
