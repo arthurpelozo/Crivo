@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crivo</title>
+<style>
+@font-face{font-family:Literata;src:url(/fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(/fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Atkinson;src:url(/fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* The two ends of a teacher's pencil: red for the mistake, blue for the question. */
+:root{--desk:#dfe5ea;--sheet:#fff;--ink:#17212b;--soft:#51606e;--rule:#d5dde5;--red:#c42b2b;--blue:#1d4fb8;--blue-wash:#e8eefb;--ok:#1d6b45;
+  --read:Literata,Georgia,serif;--ui:Atkinson,system-ui,sans-serif;--line:2.05rem}
+@media (prefers-color-scheme:dark){:root{--desk:#11181f;--sheet:#1a232c;--ink:#e6ecf1;--soft:#9cabb8;--rule:#2b3742;--red:#ff8278;--blue:#8fb4ff;--blue-wash:#1d2c47;--ok:#7fd0a5}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--desk);color:var(--ink);font:1.0625rem/1.5 var(--ui);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+.wrap{max-width:74rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{padding:1.4rem 0 1.2rem}
+header .wrap{display:flex;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:.7rem;font:600 1.5rem/1 var(--read);letter-spacing:-.01em}
+.mark svg{width:2.1rem;height:2.1rem;fill:var(--ink)}
+nav{display:flex;gap:1.6rem}
+nav button{background:none;border:0;padding:.4rem 0;color:var(--soft);border-bottom:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.go{background:var(--ink);color:var(--desk);border:0;border-radius:2rem;padding:.7rem 1.5rem;font-weight:600}
+.go[disabled]{opacity:.45;cursor:default}
+.plain{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+
+/* What to change first */
+.first{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1.2rem 0 2rem;max-width:52rem}
+.first h1{font:500 clamp(1.7rem,3.6vw,2.6rem)/1.15 var(--read);letter-spacing:-.015em;text-wrap:balance}
+.first .lead{color:var(--soft)}
+.first .why{font-size:1.125rem;max-width:60ch}
+.ask{font:italic 400 1.25rem/1.45 var(--read);color:var(--blue);max-width:56ch}
+.changes{font-weight:600}
+.changes.good{color:var(--ok)}
+
+/* The sheet and its margin */
+.desk{display:grid;grid-template-columns:minmax(0,43rem) minmax(15rem,1fr);gap:2.5rem;align-items:start;padding-bottom:3rem}
+.sheet{background:var(--sheet);padding:1.6rem clamp(1.1rem,3.5vw,2.8rem) 2rem;position:relative;box-shadow:0 1px 0 var(--rule)}
+.sheet label{display:block;color:var(--soft);font-size:.95rem}
+#task{width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:.35rem 0 .7rem;font:500 1.15rem/1.4 var(--read);margin-bottom:1.3rem;border-radius:0;resize:none;overflow:hidden;display:block}
+.paper{position:relative;font:400 1.125rem/var(--line) var(--read);
+  background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line))}
+#marks,#text{font:inherit;width:100%;min-height:calc(var(--line)*14);padding:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0;display:block}
+#marks{position:absolute;inset:0;color:transparent;pointer-events:none}
+#text{position:relative;background:none;resize:none;overflow:hidden;border-radius:0}
+#marks mark{background:none;color:transparent;text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:.28em;text-decoration-skip-ink:none}
+#marks mark.idea{text-decoration:underline solid var(--blue) 2px}
+#marks mark.on{background:color-mix(in srgb,var(--red) 16%,transparent)}
+#marks mark.idea.on{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.bar{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;margin-top:1.4rem}
+.bar .count{color:var(--soft);font-variant-numeric:tabular-nums}
+.margin{position:relative;min-height:4rem}
+.note{position:absolute;left:0;right:0;border-left:3px solid var(--red);padding:.1rem 0 .1rem 1rem;display:grid;gap:.55rem;transition:top .2s}
+.note.idea{border-color:var(--blue)}
+.note .kind{font-weight:700;color:var(--red)}
+.note.idea .kind{color:var(--blue)}
+.note .ask{font-size:1.1rem}
+.note .fix{font:600 1.1rem/1.4 var(--read)}
+.note .next{display:flex;gap:1.2rem;flex-wrap:wrap}
+.again{color:var(--soft)}
+.later{padding:.5rem 0 3rem;max-width:43rem}
+.later h2,.page h1{font:500 1.6rem/1.25 var(--read);margin-bottom:.9rem}
+.later li{list-style:none;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.later ol{padding:0}
+.later summary{padding:.8rem 0;cursor:pointer;display:flex;gap:1rem;justify-content:space-between}
+.later summary span{color:var(--soft);white-space:nowrap}
+.later details div{padding:0 0 1.1rem;display:grid;gap:.5rem;max-width:60ch}
+.later details .ask{font-size:1.1rem}
+.status{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:1.2rem 0 2.5rem;color:var(--soft);max-width:64ch}
+.status label{display:flex;gap:.6rem;align-items:baseline;margin-top:.6rem;color:var(--ink)}
+.points{display:flex;gap:.3rem 1.6rem;flex-wrap:wrap;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Practice and history */
+.page{padding:1.5rem 0 4rem;max-width:52rem}
+.page>p{max-width:60ch;color:var(--soft);margin-bottom:1.8rem}
+.drill{background:var(--sheet);padding:1.6rem clamp(1.1rem,3.5vw,2.4rem);margin-bottom:1.2rem;display:grid;gap:.8rem}
+.drill textarea{width:100%;border:0;border-bottom:2px solid var(--rule);background:none;font:400 1.15rem/1.5 var(--read);padding:.4rem 0;resize:vertical;min-height:3.6rem;border-radius:0}
+.drill .said{font-weight:600;color:var(--red)}
+.drill.done .said{color:var(--ok)}
+.sieve{overflow-x:auto;padding-bottom:.5rem;margin-bottom:2rem}
+.sieve table{border-collapse:collapse}
+.sieve th{font-weight:400;text-align:left;padding:.2rem 1.4rem .2rem 0;white-space:nowrap}
+.sieve td{width:3rem;height:3rem;text-align:center;vertical-align:middle;padding:0}
+.sieve td i{display:inline-grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--desk);font:600 .8rem/1 var(--ui)}
+.sieve td i.none{width:.4rem;height:.4rem;background:none;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.essay{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:.9rem 0}
+.essay h2{font:500 1.15rem/1.35 var(--read)}
+.essay div{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap;color:var(--soft)}
+#problem{background:var(--red);color:var(--sheet);padding:.7rem 0}
+@media (max-width:60rem){.desk{grid-template-columns:minmax(0,1fr);gap:1.4rem}.note{position:static}.margin{min-height:0;position:sticky;bottom:0;background:var(--desk)}.margin:not(:empty){padding:1rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="problem" role="alert" hidden><div class="wrap"></div></div>
+<header><div class="wrap">
+  <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 0a16 16 0 1 0 0 32 16 16 0 0 0 0-32Zm0 4.6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-7.6 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm15.2 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM16 13.400a2.600 2.600 0 1 1 0 5.200 2.600 2.600 0 0 1 0-5.200Zm-7.600 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm15.200 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM16 23.400a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></svg>Crivo</div>
+  <nav aria-label="Seções"><button data-page="write" aria-current="page">Escrever</button><button data-page="practice">Treinar</button><button data-page="history">Histórico</button></nav>
+</div></header>
+
+<main class="wrap">
+<section id="write">
+  <div class="first" id="first" aria-live="polite"></div>
+  <div class="desk">
+    <div class="sheet">
+      <label for="task">Tema</label>
+      <textarea id="task" rows="1" placeholder="Copie aqui o tema da proposta"></textarea>
+      <div class="paper"><div id="marks" aria-hidden="true"></div><textarea id="text" aria-label="Seu texto" spellcheck="false" placeholder="Escreva ou cole seu rascunho."></textarea></div>
+      <div class="bar"><button class="go" id="send">Ler meu rascunho</button><span class="count" id="count"></span></div>
+    </div>
+    <aside class="margin" id="margin" aria-live="polite" aria-label="Nota sobre o trecho escolhido"></aside>
+  </div>
+  <div class="later" id="later" hidden></div>
+  <div class="status" id="status"></div>
+</section>
+<section id="practice" class="page" hidden></section>
+<section id="history" class="page" hidden></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id), text = $("text"), task = $("task");
+const el = (tag, cls, content) => { const e = document.createElement(tag); if (cls) e.className = cls; if (content !== undefined) e.textContent = content; return e; };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+let state, last = "", marks = [], chosen = null, review = null;
+
+async function api(name, body = {}) {
+  const r = await fetch("/api/" + name, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const answer = await r.json();
+  if (!r.ok) throw new Error(answer.error);
+  return answer;
+}
+function problem(message) { $("problem").hidden = !message; $("problem").firstElementChild.textContent = message || ""; }
+
+/* ---- the sheet: marks lie under the text and follow the edits ---- */
+const isIdea = m => m.criterion !== "c1";
+function draw() {
+  const out = document.createDocumentFragment(); let at = 0;
+  for (const m of marks) {
+    if (m.start < at) continue;
+    out.append(text.value.slice(at, m.start));
+    const k = el("mark", (isIdea(m) ? "idea" : "") + (m === chosen ? " on" : ""), text.value.slice(m.start, m.end)); m.node = k; out.append(k); at = m.end;
+  }
+  out.append(text.value.slice(at) + "\n");
+  $("marks").replaceChildren(out);
+  text.style.height = "auto"; text.style.height = Math.max(text.scrollHeight, $("marks").scrollHeight) + "px";
+  task.style.height = "auto"; task.style.height = task.scrollHeight + 1 + "px";
+  const words = (text.value.match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu) || []).length;
+  $("count").textContent = words ? plural(words, "palavra", "palavras") : "";
+}
+function edited() {
+  const now = text.value; let a = 0, b = 0;
+  while (a < last.length && a < now.length && last[a] === now[a]) a++;
+  while (b < last.length - a && b < now.length - a && last[last.length - 1 - b] === now[now.length - 1 - b]) b++;
+  const end = last.length - b, shift = now.length - last.length;
+  marks = marks.filter(m => m.end < a || m.start > end).map(m => { if (m.start > end) { m.start += shift; m.end += shift; } return m; });
+  if (chosen && !marks.includes(chosen)) { chosen = null; $("margin").replaceChildren(); }
+  last = now; draw();
+}
+text.addEventListener("input", edited);
+task.addEventListener("input", draw);
+task.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); text.focus(); } });
+function pick() { const m = marks.find(m => text.selectionStart >= m.start && text.selectionStart <= m.end && text.selectionStart === text.selectionEnd); if (m && m !== chosen) show(m); }
+text.addEventListener("click", pick);
+text.addEventListener("keyup", e => { if (e.key.startsWith("Arrow")) pick(); });
+
+function show(m) {
+  chosen = m; draw();
+  const n = el("div", "note" + (isIdea(m) ? " idea" : ""));
+  n.append(el("span", "kind", m.kind[0].toUpperCase() + m.kind.slice(1)), el("p", "", m.why), el("p", "ask", m.ask));
+  if (m.fix) {
+    const b = el("button", "plain", "Mostrar a correção");
+    b.onclick = () => { const f = el("p", "fix", m.fix.trim()); b.replaceWith(f); };
+    const w = el("div"); w.append(b); n.append(w);
+  }
+  const i = marks.indexOf(m);
+  if (marks.length > 1) {
+    const w = el("div", "next"), b = el("button", "plain", "Próxima marca"); b.onclick = () => show(marks[(i + 1) % marks.length]);
+    w.append(b, el("span", "again", `${i + 1} de ${marks.length}`)); n.append(w);
+  }
+  $("margin").replaceChildren(n);
+  n.style.top = Math.max(0, m.node.getBoundingClientRect().top - $("margin").getBoundingClientRect().top - 6) + "px";
+}
+
+/* ---- the advice ---- */
+const often = a => a.returning ? `Também apareceu em ${plural(a.returning, "outra redação sua", "outras redações suas")}.` : "";
+function advice() {
+  const box = $("first"), later = $("later"); box.replaceChildren(); later.replaceChildren(); later.hidden = true;
+  if (!review) {
+    box.append(el("h1", "", "Escreva. Eu aponto uma coisa para mudar por vez."), el("p", "why", "Cole um rascunho, mesmo incompleto. Em vermelho aparece o que foge da norma; em azul, perguntas sobre as ideias. A correção só aparece se você pedir."));
+    return;
+  }
+  const f = review.first, c = review.changes;
+  const news = c ? [[c.solved, "ponto resolvido", "pontos resolvidos"], [c.still, "continua", "continuam"], [c.new, "novo", "novos"]].filter(x => x[0]).map(x => plural(...x)) : [];
+  if (news.length) box.append(el("p", "changes" + (c.solved ? " good" : ""), `Desde a versão anterior: ${news.join(", ")}.`));
+  if (!f) { box.append(el("h1", "", "Não encontrei nada para mudar."), el("p", "why", "Isso não quer dizer que o texto esteja perfeito: eu só enxergo os erros da minha lista e a forma do texto. Peça a alguém para ler as ideias.")); return; }
+  box.append(el("p", "lead", "Mude isto primeiro"), el("h1", "", f.title), el("p", "why", f.why), el("p", "ask", f.ask));
+  if (often(f)) box.append(el("p", "again", often(f)));
+  if (review.later.length) {
+    later.hidden = false; later.append(el("h2", "", "Depois disso")); const list = el("ol");
+    for (const a of review.later) {
+      const li = el("li"), d = el("details"), s = el("summary", "", a.title), body = el("div");
+      s.append(el("span", "", a.returning ? "repete" : "")); body.append(el("p", "", a.why), el("p", "ask", a.ask)); if (often(a)) body.append(el("p", "again", often(a)));
+      const m = a.source === "rule" && marks.find(m => a.passages.some(p => p[0] === m.start0));
+      if (m) { const w = el("div"), b = el("button", "plain", "Ver no texto"); b.onclick = () => { if (marks.includes(m)) { show(m); m.node.scrollIntoView({block: "center"}); } }; w.append(b); body.append(w); }
+      d.append(s, body); li.append(d); list.append(li);
+    }
+    later.append(list);
+  }
+}
+const NAMES = {c1: "Escrita formal", c2: "Tema e repertório", c3: "Argumentos", c4: "Coesão", c5: "Proposta"};
+function status() {
+  const box = $("status"), m = state.model, keep = $("use")?.checked ?? false; box.replaceChildren();
+  if (!m) { box.append(el("p", "", "Este tutor funciona sem internet e não dá nota. Uma nota só aparece aqui quando o corretor que a produz tiver passado no teste contra dois corretores humanos.")); return; }
+  if (review?.grade?.shown) { const p = el("p", "points"); for (const [k, v] of Object.entries(review.grade.points)) p.append(el("span", "", `${NAMES[k]} ${v}`)); p.append(el("strong", "", `Total ${review.grade.total}`)); box.append(p); }
+  else box.append(el("p", "", m.comparable ? (review?.grade?.needs_person ? "Nesta redação o corretor não teve certeza. Mostre o texto a um professor antes de confiar em uma nota." : "Este corretor passou no teste contra dois corretores humanos.")
+    : `A nota de ${m.model} fica escondida: ${m.tested ? "o teste contra dois corretores humanos não mostrou que ela seja comparável à de uma pessoa" : "o modelo ainda não foi testado contra dois corretores humanos"}. Os comentários aparecem mesmo assim.`));
+  const l = el("label"), i = el("input"); i.type = "checkbox"; i.id = "use"; i.checked = keep; l.append(i, `Pedir também a leitura de ${m.model}. Seu texto será enviado à ${m.provider}.`); box.append(l);
+}
+
+$("send").onclick = async () => {
+  problem("");
+  if (!task.value.trim()) { problem("Escreva o tema antes: é por ele que eu sei quando você volta à mesma redação."); task.focus(); return; }
+  if (!text.value.trim()) { text.focus(); return; }
+  const b = $("send"); b.disabled = true; b.textContent = "Lendo";
+  try {
+    review = await api("review", {task: task.value.trim(), text: text.value, use_model: $("use")?.checked ?? false});
+    last = text.value; marks = review.mistakes.map(m => ({...m, start0: m.start})); chosen = null; $("margin").replaceChildren(); draw(); advice();
+    const lead = review.first?.source === "rule" && marks.find(m => m.start === review.first.passages[0][0]);
+    if (lead || marks[0]) show(lead || marks[0]);
+    state = await api("state"); status(); $("first").scrollIntoView({block: "start"});
+  } catch (e) { problem(e.message); }
+  b.disabled = false; b.textContent = "Ler meu rascunho";
+};
+
+/* ---- practice ---- */
+function practice() {
+  const box = $("practice"); box.replaceChildren(el("h1", "", "Treine com as suas próprias frases"));
+  if (!state.exercises.length) { box.append(el("p", "", "Ainda não há frases para treinar. Elas aparecem aqui depois que você enviar um rascunho.")); return; }
+  box.append(el("p", "", "São frases dos seus rascunhos. Reescreva cada uma e confira."));
+  for (const e of state.exercises) {
+    const d = el("form", "drill"), t = el("textarea"), said = el("p", "said"), b = el("button", "go", "Conferir"), row = el("div", "bar"); row.style.margin = 0;
+    t.setAttribute("aria-label", "Sua nova versão da frase"); t.value = e.sentence; said.setAttribute("role", "status");
+    d.append(el("span", "kind again", e.kind[0].toUpperCase() + e.kind.slice(1)), el("p", "ask", e.ask), t, row); row.append(b, said);
+    d.onsubmit = async ev => { ev.preventDefault(); const r = await api("practice", {rule: e.rule, before: e.sentence, after: t.value}); d.classList.toggle("done", r.solved); said.textContent = r.message; };
+    box.append(d);
+  }
+}
+
+/* ---- history: one row per kind of mistake, one hole per draft ---- */
+function history_() {
+  const box = $("history"), drafts = state.drafts; box.replaceChildren(el("h1", "", "O que passa pelo crivo"));
+  if (!drafts.length) { box.append(el("p", "", "Seus rascunhos aparecem aqui.")); return; }
+  box.append(el("p", "", "Cada coluna é um rascunho, do mais antigo ao mais novo. Quanto maior o círculo, mais vezes o mesmo tipo de erro apareceu."));
+  const recent = drafts.slice(-12), total = {}; for (const d of recent) for (const k of d.kinds) total[k] = (total[k] || 0) + 1;
+  const w = el("div", "sieve"), t = el("table");
+  for (const k of Object.keys(total).sort((a, b) => total[b] - total[a])) {
+    const r = el("tr"); r.append(el("th", "", k)); r.firstChild.scope = "row";
+    for (const d of recent) { const n = d.kinds.filter(x => x === k).length, c = el("td"), i = el("i", n ? "" : "none", n || ""); if (n) { const s = Math.min(2.8, .95 + .45 * Math.sqrt(n)); i.style.width = i.style.height = s + "rem"; } c.append(i); r.append(c); }
+    t.append(r);
+  }
+  w.append(t); if (t.rows.length) box.append(w);
+  const essays = new Map(); for (const d of drafts) essays.set(d.task, [...(essays.get(d.task) || []), d]);
+  for (const [name, versions] of [...essays].reverse()) {
+    const e = el("div", "essay"), v = versions.at(-1), row = el("div"), b = el("button", "plain", "Abrir a última versão");
+    b.onclick = async () => { text.value = (await api("draft", {id: v.id})).body; task.value = name; review = null; marks = []; chosen = null; last = text.value; $("margin").replaceChildren(); go("write"); draw(); advice(); };
+    row.append(el("span", "", plural(versions.length, "versão", "versões")), el("span", "", plural(v.words, "palavra", "palavras")), el("span", "", new Date(v.written_at).toLocaleDateString("pt-BR")), b); e.append(el("h2", "", name), row); box.append(e);
+  }
+  const b = el("button", "plain", "Apagar todos os meus rascunhos"); b.style.marginTop = "1.5rem";
+  b.onclick = async () => { if (confirm("Apagar todos os rascunhos deste computador? Não dá para desfazer.")) { await api("erase"); state = await api("state"); history_(); } };
+  box.append(b);
+}
+
+function go(page) {
+  for (const id of ["write", "practice", "history"]) $(id).hidden = id !== page;
+  for (const b of document.querySelectorAll("nav button")) b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  if (page === "practice") practice(); if (page === "history") history_();
+}
+for (const b of document.querySelectorAll("nav button")) b.onclick = () => go(b.dataset.page);
+addEventListener("resize", () => { draw(); if (chosen) show(chosen); });
+document.fonts.ready.then(draw);
+api("state").then(s => { state = s; advice(); status(); draw(); }).catch(e => problem(e.message));
+</script>
+</body>
+</html>
