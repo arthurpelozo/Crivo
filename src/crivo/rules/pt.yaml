@@ -1,0 +1,254 @@
+# Mistakes the tutor can find without a language model.
+# Each rule says why the passage is a problem and asks a question. The correction (`fix`) is shown only if the student asks for it.
+# `wrong` and `right` are tested: every rule must catch its wrong examples and leave the right ones alone.
+# `fix` uses the groups of the pattern: "faz {1} {2}".
+
+- id: crase-a-partir
+  kind: crase
+  pattern: '\bà\s+partir\b'
+  why: Não há crase antes de verbo, e “partir” é verbo.
+  ask: Troque “partir” por um substantivo masculino. Apareceria “ao”? Se não, não há crase.
+  fix: a partir
+  wrong: ["À partir de 2020, tudo mudou."]
+  right: ["A partir de 2020, tudo mudou."]
+
+- id: crase-verbo
+  kind: crase
+  pattern: '\bà\s+(?!(?:mulher|colher|vapor|celular|mercer|partir|qualquer|popular|militar|familiar|particular|escolar|singular|similar|elementar|solar|nuclear|circular|regular|auxiliar|hospitalar|parlamentar|titular)\b)([a-zà-ú]*[a-zç](?:ar|er|ir|por|pôr))\b(?!\s+(?:da|do)\b\s+(?:mulher|casa))'
+  why: Não há crase antes de verbo no infinitivo.
+  ask: A palavra seguinte é uma ação? Então o “a” é só preposição.
+  fix: 'a {1}'
+  wrong: ["O governo passou à combater o problema.", "Ninguém aprendeu à planejar as compras."]
+  right: ["O governo deu apoio à mulher.", "O governo passou a combater o problema.", "Isso pertence à cultura popular."]
+
+- id: crase-pronome
+  kind: crase
+  pattern: '\bà\s+(todos|todo|ele|eles|ela|elas|esse|esses|essa|essas|este|estes|esta|estas|isso|isto|quem|cada|qualquer|nenhum|nenhuma|um|uma|você|vocês)\b(?!\s+hora)'
+  why: Essas palavras não aceitam o artigo “a” antes delas, e sem artigo não há crase.
+  ask: Você diria “a todos chegaram” ou só “todos chegaram”? Se a palavra dispensa o artigo, não há crase.
+  fix: 'a {1}'
+  wrong: ["Isso cabe à todos.", "O acesso à essa informação é difícil."]
+  right: ["Isso cabe a todos.", "Voltou à uma hora da tarde.", "O acesso àquela informação é difícil."]
+
+- id: as-vezes
+  kind: crase
+  pattern: '(?<!todas )(?<!inúmeras )(?<!muitas )\bas\s+vezes\b(?!\s+(?:que|em que))'
+  why: “Às vezes”, no sentido de “de vez em quando”, leva crase.
+  ask: Você quis dizer “de vez em quando”?
+  fix: às vezes
+  wrong: ["O jovem as vezes desiste."]
+  right: ["O jovem às vezes desiste.", "Todas as vezes ele tentou.", "As vezes em que tentou, falhou."]
+
+- id: houveram
+  kind: concordância
+  pattern: '\bhouveram\b(?!\s+(?:de|por bem))'
+  why: “Haver”, no sentido de “existir”, não vai para o plural.
+  ask: Dá para trocar por “existiram”? Então o verbo “haver” fica no singular.
+  fix: houve
+  wrong: ["Houveram muitos casos de violência."]
+  right: ["Houve muitos casos de violência."]
+
+- id: haviam
+  kind: concordância
+  pattern: '\bhaviam\s+(muit[oa]s|pouc[oa]s|vári[oa]s|divers[oa]s|pessoas|problemas|leis|casos|mulheres|jovens|escolas)\b'
+  why: “Haver”, no sentido de “existir”, não vai para o plural.
+  ask: Dá para trocar por “existiam”? Então o verbo “haver” fica no singular.
+  fix: 'havia {1}'
+  wrong: ["Haviam muitas pessoas na rua."]
+  right: ["Havia muitas pessoas na rua.", "Eles haviam saído."]
+
+- id: fazem-anos
+  kind: concordância
+  pattern: '\bfazem\s+(\d+|dois|duas|três|quatro|cinco|dez|vinte|muitos|alguns|vários|poucos)\s+(anos|meses|dias|séculos|décadas|semanas)\b'
+  why: “Fazer”, quando indica tempo, fica no singular.
+  ask: Quem faz a ação? Se ninguém faz e a frase fala de tempo, o verbo não tem sujeito.
+  fix: 'faz {1} {2}'
+  wrong: ["Fazem dez anos que a lei existe."]
+  right: ["Faz dez anos que a lei existe.", "Eles fazem dois anos de curso."]
+  known_miss: Eles fazem dois anos de curso.
+
+- id: tem-plural
+  kind: concordância
+  pattern: '(?<!\bde )(?<!\bem )(?<!\bcom )\b(os|as|esses|essas|estes|estas|muitos|muitas)\s+(?!vezes\b|demais\b|mesmos\b|mesmas\b|quais\b)([a-zà-ú]{3,}s)\s+(não\s+|já\s+|ainda\s+|também\s+)?(tem|vem)\b'
+  why: Com sujeito no plural, “tem” e “vem” ganham acento circunflexo.
+  ask: Quem tem? Se é mais de um, como fica o acento?
+  fix: '{1} {2} {3}{4}'
+  fix_map: {tem: têm, vem: vêm}
+  wrong: ["Os jovens tem dificuldade.", "As pessoas vem de longe.", "Muitas famílias não tem o que comer."]
+  right: ["Os jovens têm dificuldade.", "O jovem tem dificuldade.", "A negligência de muitas pessoas tem afetado o país."]
+
+- id: a-anos-atras
+  kind: ortografia
+  pattern: '\ba\s+(\d+|dois|duas|três|quatro|cinco|dez|vinte|muitos|alguns|vários|poucos)\s+(anos|meses|dias|séculos|décadas|semanas)\s+atrás\b'
+  why: Para tempo que já passou, usa-se “há”, do verbo haver. E “há” já significa “atrás”.
+  ask: Dá para dizer “faz tantos anos”? Então é “há”.
+  fix: 'há {1} {2}'
+  wrong: ["A lei surgiu a dez anos atrás."]
+  right: ["A lei surgiu há dez anos.", "Daqui a dez anos, a lei vai mudar."]
+
+- id: ha-atras
+  kind: redundância
+  pattern: '\bhá\s+(\d+|dois|duas|três|quatro|cinco|dez|vinte|muitos|alguns|vários|poucos)\s+(anos|meses|dias|séculos|décadas|semanas)\s+atrás\b'
+  why: “Há” já indica tempo passado, e “atrás” repete a mesma ideia.
+  ask: O que a frase perde se você tirar “atrás”?
+  fix: 'há {1} {2}'
+  wrong: ["A lei surgiu há dez anos atrás."]
+  right: ["A lei surgiu há dez anos.", "A lei surgiu dez anos atrás."]
+
+- id: mais-mas
+  kind: ortografia
+  pattern: ',\s+mais\s+(não|infelizmente|isso|sim|é|também|nem)\b'
+  why: “Mais” indica quantidade. Para ideia contrária, a palavra é “mas”.
+  ask: Dá para trocar por “porém”? Então é “mas”.
+  fix: ', mas {1}'
+  wrong: ["A lei existe, mais não é cumprida."]
+  right: ["A lei existe, mas não é cumprida.", "Quer mais, mais que os outros."]
+
+- id: cada-vez-mas
+  kind: ortografia
+  pattern: '\bcada\s+vez\s+mas\b'
+  why: Aqui a ideia é de quantidade, que pede “mais”.
+  ask: Cresce ou contrasta? Se cresce, é “mais”.
+  fix: cada vez mais
+  wrong: ["O problema cresce cada vez mas."]
+  right: ["O problema cresce cada vez mais."]
+
+- id: afim-de
+  kind: ortografia
+  pattern: '\bafim\s+de\b'
+  why: “Afim” quer dizer “semelhante”. Para indicar finalidade, escreve-se separado.
+  ask: Você quis dizer “para”? Então são duas palavras.
+  fix: a fim de
+  wrong: ["O Estado deve agir afim de reduzir o dano."]
+  right: ["O Estado deve agir a fim de reduzir o dano."]
+
+- id: tem-a-ver
+  kind: ortografia
+  pattern: '\b(tem|têm|tinha|nada)\s+haver\s+com\b'
+  why: A expressão é “ter a ver com”, de “ver”, e não do verbo “haver”.
+  ask: A frase fala de relação entre duas coisas? Então é “a ver”.
+  fix: '{1} a ver com'
+  wrong: ["Isso não tem haver com renda."]
+  right: ["Isso não tem a ver com renda."]
+
+- id: mal-mau
+  kind: ortografia
+  pattern: '\bmau\s+(educad\w+|feit\w+|tratad\w+|pag\w+|vist\w+|sucedid\w+|informad\w+|planejad\w+|utilizad\w+)\b'
+  why: “Mau” é o contrário de “bom”. O contrário de “bem” é “mal”.
+  ask: Troque pelo contrário. Ficou “bem” ou “bom”?
+  fix: 'mal {1}'
+  wrong: ["São jovens mau informados."]
+  right: ["São jovens mal informados.", "Um mau exemplo."]
+
+- id: mau-uso
+  kind: ortografia
+  pattern: '\bmal\s+(uso|hábito|exemplo|comportamento|caráter|governo|gosto)\b'
+  why: “Mal” é o contrário de “bem”. O contrário de “bom” é “mau”.
+  ask: Troque pelo contrário. Ficou “bom” ou “bem”?
+  fix: 'mau {1}'
+  wrong: ["O mal uso da internet preocupa."]
+  right: ["O mau uso da internet preocupa."]
+
+- id: porque-pergunta
+  kind: ortografia
+  pattern: '(?:(?<=[.!?]\s)|(?<=\n)|^)porque\s[^.?!\n]{3,140}\?'
+  why: Em pergunta, “por que” se escreve separado.
+  ask: É pergunta ou resposta?
+  wrong: ["Porque isso ainda acontece?"]
+  right: ["Por que isso ainda acontece?", "Isso acontece porque falta lei."]
+
+- id: grafia
+  kind: ortografia
+  pattern: '\b(concerteza|derrepente|apartir|menas|excessão|excessões|previlégio|previlégios|reinvindicar|reinvidicar|reinvindicação|pertubar|impecilho|impecilhos|ascenção|porisso|oque|poblema|poblemas|estrupo|beneficiente|entertenimento|extresse|sinto-mas|enchergar|enchergam|encherga|paralizar|paralização|analizar|pesquizar|pesquiza|atravez|atraz|conciência|concientizar|concientização|conscientisar|desiguladade|siquer|enfim que|quizer|quiz que|fassa|nescessário|nescessária|necessario|esteje|estejem|seje|sejem)\b'
+  why: Essa grafia não existe na norma padrão.
+  ask: Como o dicionário escreve essa palavra?
+  fix: '{1}'
+  fix_map: {concerteza: com certeza, derrepente: de repente, apartir: a partir, menas: menos, excessão: exceção, excessões: exceções, previlégio: privilégio, previlégios: privilégios, reinvindicar: reivindicar, reinvidicar: reivindicar, reinvindicação: reivindicação, pertubar: perturbar, impecilho: empecilho, impecilhos: empecilhos, ascenção: ascensão, porisso: por isso, oque: o que, poblema: problema, poblemas: problemas, estrupo: estupro, beneficiente: beneficente, entertenimento: entretenimento, extresse: estresse, enchergar: enxergar, enchergam: enxergam, encherga: enxerga, paralizar: paralisar, paralização: paralisação, analizar: analisar, pesquizar: pesquisar, pesquiza: pesquisa, atravez: através, atraz: atrás, conciência: consciência, concientizar: conscientizar, concientização: conscientização, conscientisar: conscientizar, siquer: sequer, quizer: quiser, "quiz que": "quis que", fassa: faça, nescessário: necessário, nescessária: necessária, necessario: necessário, esteje: esteja, estejem: estejam, seje: seja, sejem: sejam}
+  wrong: ["Concerteza é um poblema.", "Que ele seje ouvido."]
+  right: ["Com certeza é um problema."]
+
+- id: devido-ao
+  kind: regência
+  pattern: '(?<!pelo )(?<!pela )(?<!\bo )\bdevido\s+(o|os)\s+(?=[a-zà-ú])'
+  why: '“Devido” pede a preposição “a”: devido a + o = devido ao.'
+  ask: O que falta entre “devido” e a palavra seguinte?
+  fix: 'devido a{1} '
+  wrong: ["Isso ocorre devido o descaso."]
+  right: ["Isso ocorre devido ao descaso."]
+
+- id: a-nivel
+  kind: regência
+  pattern: '\b[aà]\s+nível\s+(mundial|nacional|global|social|de)\b'
+  why: Na norma padrão, a expressão é “em nível”. Muitas vezes nem ela é necessária.
+  ask: A frase fica pior se você escrever só “no mundo” ou “no país”?
+  fix: 'em nível {1}'
+  wrong: ["É um problema a nível mundial."]
+  right: ["É um problema em nível mundial."]
+
+- id: virgula-conectivo
+  kind: vírgula
+  pattern: '(?:(?<=[.!?]\s)|(?<=\n)|^)(Portanto|Entretanto|Contudo|Todavia|Ademais|Além disso|No entanto|Dessa forma|Desse modo|Sendo assim|Por fim|Em suma|Diante disso|Nesse sentido|Dessa maneira|Por conseguinte)\s+(?!tudo\b)(?=[a-zà-ú])'
+  why: Quando o conectivo abre a frase, uma vírgula o separa do que vem depois.
+  ask: Leia em voz alta. Onde você faz a pausa?
+  fix: '{1}, '
+  wrong: ["Portanto é preciso agir."]
+  right: ["Portanto, é preciso agir.", "É preciso, portanto, agir."]
+
+- id: informal
+  kind: registro
+  pattern: '\b(pra|pras|pros|tá|tô|né|a gente|galera|tipo assim|um monte de)\b'
+  why: É linguagem de conversa. A redação pede a escrita formal.
+  ask: Como você escreveria isso para um jornal?
+  wrong: ["A gente precisa mudar isso.", "Falta apoio pra escola."]
+  right: ["Precisamos mudar isso.", "Falta apoio para a escola."]
+
+- id: voce
+  kind: registro
+  pattern: '\bvocês?\b'
+  why: O texto dissertativo não conversa com o leitor.
+  ask: De quem você está falando? Troque “você” por essa pessoa.
+  wrong: ["Se você não estuda, fica sem emprego."]
+  right: ["Quem não estuda fica sem emprego."]
+
+- id: gerundismo
+  kind: registro
+  pattern: '\b(vou|vai|vamos|vão|irá|irão)\s+estar\s+(\w+ndo)\b'
+  why: O futuro simples diz a mesma coisa com menos palavras.
+  ask: Como fica com um verbo só?
+  wrong: ["O governo vai estar criando leis."]
+  right: ["O governo criará leis."]
+
+- id: frase-pronta
+  kind: frase pronta
+  criterion: c2
+  pattern: '\b(desde os primórdios|de suma importância|hoje em dia|nos dias de hoje|no mundo globalizado|no mundo em que vivemos|nos dias atuais)\b'
+  why: Essa frase serviria para qualquer tema, então não mostra o que você sabe sobre este.
+  ask: O que você pode escrever aqui que só vale para este tema?
+  wrong: ["Desde os primórdios da humanidade, há violência."]
+  right: ["Em 1888, o Brasil aboliu a escravidão sem indenizar os libertos."]
+
+- id: certeza-sem-prova
+  kind: argumento
+  criterion: c3
+  pattern: '\b(todo mundo sabe|todos sabem|todos nós sabemos|é óbvio que|é evidente que|não há dúvidas? de que|sem sombra de dúvidas?|com toda certeza)\b'
+  why: Dizer que é óbvio não prova. Quem discorda continua discordando.
+  ask: Que fato, dado ou exemplo convenceria alguém que discorda?
+  wrong: ["Todo mundo sabe que a escola é ruim."]
+  right: ["Em 2023, três em cada dez jovens deixaram a escola."]
+
+- id: fonte-vaga
+  kind: argumento
+  criterion: c3
+  pattern: '\b(estudos|pesquisas|especialistas|estatísticas)\s+(mostram|comprovam|apontam|afirmam|indicam|dizem|revelam|provam)\b'
+  why: O leitor não tem como saber de onde veio a informação.
+  ask: Que estudo? De quem e de quando?
+  wrong: ["Pesquisas mostram que o problema cresce."]
+  right: ["Pesquisa do IBGE de 2022 mostra que o problema cresce."]
+
+- id: redundancia
+  kind: redundância
+  pattern: '\b(elo de ligação|encarar de frente|conclusão final|surpresa inesperada|planejar antecipadamente|fato real|criar novas? leis? novas?|subir para cima|há muito tempo atrás|conviver juntos)\b'
+  why: Uma das palavras já diz o que a outra repete.
+  ask: Qual das palavras você pode tirar sem perder nada?
+  wrong: ["Chega-se à conclusão final."]
+  right: ["Chega-se à conclusão.", "O filme é baseado em fatos reais."]

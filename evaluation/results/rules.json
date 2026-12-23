@@ -1,0 +1,67 @@
+{
+  "essays": 1053,
+  "topics": 30,
+  "precision": {
+    "read": 150,
+    "correct": 142,
+    "share": 0.9466666666666667,
+    "wilson_95ci": [
+      0.8982961216180454,
+      0.9727304600798061
+    ],
+    "reviewed_by_a_teacher": false,
+    "added_by_widening_two_rules": {
+      "read": 16,
+      "correct": 16
+    }
+  },
+  "essays_with_a_mistake": 0.3371320037986705,
+  "relation_with_human_grades": {
+    "mistakes per 100 words, with competence 1": {
+      "spearman": -0.153383161717888,
+      "spearman_95ci": [
+        -0.21328278877232243,
+        -0.0943853732541365
+      ],
+      "holding_length": -0.12316099288878757,
+      "holding_length_95ci": [
+        -0.20016018743719002,
+        -0.04503936960687156
+      ]
+    },
+    "elements of the proposal, with competence 5": {
+      "spearman": 0.266576237313704,
+      "spearman_95ci": [
+        0.1464060038994474,
+        0.4292291887659357
+      ],
+      "holding_length": 0.14974945958344074,
+      "holding_length_95ci": [
+        0.06397948296630265,
+        0.2929978519997328
+      ]
+    }
+  },
+  "mean_c5_by_elements_found": {
+    "0": [
+      84.9,
+      73
+    ],
+    "1": [
+      96.4,
+      205
+    ],
+    "2": [
+      103.9,
+      345
+    ],
+    "3": [
+      129.2,
+      322
+    ],
+    "4": [
+      132.2,
+      108
+    ]
+  }
+}
