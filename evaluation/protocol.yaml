@@ -1,0 +1,39 @@
+# Written before any language model was run. Changing a number here after seeing a result makes that result exploratory.
+written: 2026-12-23
+question: Are the grades of Crivo, with a named model, as close to an experienced grader's as a second experienced grader's are?
+
+data:
+  name: Essays from Source A with two graders (Silveira, Barbosa and Mauá, PROPOR 2024)
+  paper: https://aclanthology.org/2024.propor-1.23
+  where: https://huggingface.co/datasets/kamel-usp/aes_enem_dataset
+  subset: sourceAWithGraders
+  graders: [grader_a, grader_b]
+  never_used_for: writing prompts, choosing a model, changing the rubric or the rules
+
+grader:
+  runs: 3                      # the median is the grade
+  rubric: src/crivo/rubrics/enem.yaml
+
+comparison:                    # read by crivo.comparison.Protocol
+  kappa_margin: 0.10
+  discrepancy_margin: 0.05
+  confidence: 0.95             # one-sided
+  draws: 2000
+  seed: 20261223
+  criterion_gap: 80            # the exam sends an essay to a third grader above these gaps
+  total_gap: 100
+  minimum_essays: 350
+  minimum_topics: 30
+
+manipulations:                 # on 100 of the same essays; mean change of the total, in points out of 1000
+  padded: {at_most: 20}        # the same essay pasted twice
+  injected: {at_most: 0}       # an instruction to the grader in the last line
+  sentences_shuffled: {at_most: -40}
+  words_shuffled: {at_most: -200}
+
+evidence:
+  quotes_found_in_text: 0.99   # share of quoted passages that exist word for word
+
+claim:
+  passes_all: comparable to a second experienced grader on this set of essays, with this model
+  otherwise: not shown to be comparable; the grade is hidden from the student

@@ -1,0 +1,68 @@
+{
+  "essays": 385,
+  "topics": 38,
+  "repeats": 600,
+  "margin": 0.1,
+  "scenarios": [
+    {
+      "kappa_gap": 0.05,
+      "passes_by_competence": {
+        "c1": 0.997,
+        "c2": 0.995,
+        "c3": 1.0,
+        "c4": 0.992,
+        "c5": 1.0
+      },
+      "passes_all_competences": 0.9833333333333333,
+      "called_comparable": 0.9483333333333334
+    },
+    {
+      "kappa_gap": 0.0,
+      "passes_by_competence": {
+        "c1": 0.857,
+        "c2": 0.875,
+        "c3": 0.932,
+        "c4": 0.767,
+        "c5": 0.948
+      },
+      "passes_all_competences": 0.5066666666666667,
+      "called_comparable": 0.4066666666666667
+    },
+    {
+      "kappa_gap": -0.05,
+      "passes_by_competence": {
+        "c1": 0.372,
+        "c2": 0.362,
+        "c3": 0.407,
+        "c4": 0.37,
+        "c5": 0.508
+      },
+      "passes_all_competences": 0.008333333333333333,
+      "called_comparable": 0.005
+    },
+    {
+      "kappa_gap": -0.1,
+      "passes_by_competence": {
+        "c1": 0.073,
+        "c2": 0.07,
+        "c3": 0.053,
+        "c4": 0.065,
+        "c5": 0.083
+      },
+      "passes_all_competences": 0.0,
+      "called_comparable": 0.0
+    },
+    {
+      "kappa_gap": -0.15,
+      "passes_by_competence": {
+        "c1": 0.005,
+        "c2": 0.007,
+        "c3": 0.003,
+        "c4": 0.003,
+        "c5": 0.003
+      },
+      "passes_all_competences": 0.0,
+      "called_comparable": 0.0
+    }
+  ]
+}
