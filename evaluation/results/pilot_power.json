@@ -1,0 +1,14 @@
+{
+  "assumptions": {
+    "students": 1500,
+    "classes": 40,
+    "share_between_classes": 0.1,
+    "explained_by_first_essay": 0.4
+  },
+  "smallest_effect_sd": {
+    "lots_by_class": 0.242,
+    "lots_by_student": 0.106
+  },
+  "effect_in_espirito_santo_sd": 0.09,
+  "classes_needed_for_that_effect": 289
+}
