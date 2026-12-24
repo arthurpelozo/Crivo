@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crivo, portal da escola</title>
+<title>Crivo, plataforma de redação</title>
 <style>body{margin:0}#portal{--h:100vh}</style>
 </head>
 <body>
 <div id="portal"></div>
-<script src="rules.js"></script><script src="engine.js"></script><script src="data.js"></script><script src="portal.js"></script>
+<script src="rules.js"></script><script src="engine.js"></script><script src="data.js"></script><script src="content.js"></script>
+<script src="portal.js"></script><script src="student.js"></script><script src="teacher.js"></script>
 <script>CrivoPortal.mount(document.getElementById("portal"), {lang: new URLSearchParams(location.search).get("lang") || "pt"});</script>
 </body>
 </html>
