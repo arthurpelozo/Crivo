@@ -1,0 +1,36 @@
+# English version of src/crivo/rubrics/enem.yaml, for the portal: one line for each level, from 0 to 200 points.
+c1:
+  - "Shows no command of formal writing."
+  - "Precarious command: serious, frequent and varied errors of grammar and register."
+  - "Insufficient command: many errors of grammar, register and writing conventions."
+  - "Medium command: some errors of grammar and writing conventions."
+  - "Good command: few errors, which do not repeat."
+  - "Excellent command: rare errors, as exceptions, and secure sentence structure."
+c2:
+  - "Off the theme, or not an argumentative essay."
+  - "Only touches the theme, or shows precarious command of the genre, with traces of other kinds of text."
+  - "Develops the theme by copying the supporting texts, or with an incomplete structure: thesis, argument or conclusion is missing."
+  - "Develops the theme with a predictable argument and a medium-level thesis, arguments and conclusion."
+  - "Develops the theme with a consistent argument and a complete, well-organized structure."
+  - "Develops the theme with a consistent argument, supported by relevant knowledge used in favour of the thesis."
+c3:
+  - "Gathers information unrelated to the theme and defends no point of view."
+  - "Information barely related to the theme or incoherent, with no point of view."
+  - "Information related to the theme, but disorganized, contradictory or limited to the supporting texts."
+  - "Information related to the theme, loosely organized or limited to the supporting texts, in defence of a point of view."
+  - "Organized information, with signs of authorship, in defence of a point of view."
+  - "Consistent, well-organized information, with authorship, in a clear plan that sustains the point of view."
+c4:
+  - "The parts of the text are not linked."
+  - "Precarious links between the parts."
+  - "Insufficient links: many inadequacies and few cohesive devices."
+  - "Medium links: some inadequacies and little variety of devices."
+  - "Good links: few inadequacies and varied devices."
+  - "Secure links between sentences and paragraphs, with varied, well-used devices."
+c5:
+  - "No proposal, or a proposal unrelated to the theme or disrespectful of human rights."
+  - "Vague or precarious proposal, or one linked only to the general subject."
+  - "Insufficient proposal, linked to the theme but not to the discussion in the text."
+  - "Medium proposal, linked to the theme and to the discussion."
+  - "Well-developed proposal, linked to the theme and to the discussion, with one element still incomplete."
+  - "Complete, detailed proposal (who acts, what they do, by what means, to what effect), linked to the discussion."
