@@ -6,7 +6,7 @@ A writing tutor for students, built to work with their teacher. It reads a draft
 
 **In early 2027 Crivo will be implemented in a school in Uberlândia, in the interior of Minas Gerais, Brazil, with more than 1,500 students.** [`docs/SCHOOL.md`](docs/SCHOOL.md) explains how an essay gets from the student's page to the teacher and back, the teaching method behind each step, and what the first year will measure.
 
-![The portal: a draft with one change to make first, the passages marked in the text, and a question in the margin](docs/portal-student.png)
+![The student's page for an essay: the draft with marked passages and, beside it, one change to make first and a question for each mark](docs/portal-student.png)
 
 ## Context
 
@@ -25,9 +25,11 @@ A student who receives a wrong grade from a machine may have nobody to say it is
 
 ## The portal
 
-`portal/` holds the interface the school will use, for the student and for the teacher, in Portuguese and English. Open `portal/index.html` in a browser: there is nothing to install. The class is fictional, and the comments signed by the language model are examples written for the demonstration. The reading of the draft is real. `portal/engine.js` runs the rules of the Python package, and `portal/check_engine.py` compares the two on 6,564 essays: 3,047 marks, no difference.
+`portal/` holds the interface the school will use, for the student and for the teacher, in Portuguese and English. It follows the routine of a school platform. The student has activities with due dates, the essay, exercises, grades, a calendar and messages. The teacher has submissions, grading, new activities with printed answer sheets, class reports and a record for each student. Open `portal/index.html` in a browser: there is nothing to install.
 
-![The teacher's view of the class: where each student is, what the class has in common, and whom to reach](docs/portal-teacher.png)
+The class, the grades and the dates are fictional, and the comments labelled as language model are examples written for the demonstration. The review of the draft is real. `portal/engine.js` runs the rules of the Python package, and `portal/check_engine.py` compares the two on 6,564 essays: 3,047 marks, no difference.
+
+![The teacher's home page: drafts to grade, what the class has in common, and who has not handed in](docs/portal-teacher.png)
 
 Accounts, storage and the reading of handwriting are part of the school setup and are not in this repository yet.
 
@@ -140,4 +142,4 @@ At Quanta Júnior, a student consultancy at Unicamp, I ran a training curriculum
 
 ## Licence
 
-MIT. Essay-BR is distributed by its authors under the MIT licence; please cite their paper (Marinho, Anchiêta and Moura, 2022, doi:10.5753/jidm.2022.2340). The fonts are Literata, Atkinson Hyperlegible Next and Caveat, under the SIL Open Font License.
+MIT. Essay-BR is distributed by its authors under the MIT licence; please cite their paper (Marinho, Anchiêta and Moura, 2022, doi:10.5753/jidm.2022.2340). The fonts are Source Sans, Source Serif and Caveat in the portal, and Literata and Atkinson Hyperlegible Next in the offline tutor, all under the SIL Open Font License. The icons are from Lucide, under the ISC licence.
