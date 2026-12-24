@@ -6,7 +6,7 @@ A writing tutor for students, built to work with their teacher. It reads a draft
 
 **In early 2027 Crivo will be implemented in a school in Uberlândia, in the interior of Minas Gerais, Brazil, with more than 1,500 students.** [`docs/SCHOOL.md`](docs/SCHOOL.md) explains how an essay gets from the student's page to the teacher and back, the teaching method behind each step, and what the first year will measure.
 
-![The student's page for an essay: the draft with marked passages and, beside it, one change to make first and a question for each mark](docs/portal-student.png)
+![The student's page for an essay: the draft with marked passages and, beside it, what to change first and a question for each mark](docs/portal-student.png)
 
 ## Context
 
@@ -25,11 +25,18 @@ A student who receives a wrong grade from a machine may have nobody to say it is
 
 ## The portal
 
-`portal/` holds the interface the school will use, for the student and for the teacher, in Portuguese and English. It follows the routine of a school platform. The student has activities with due dates, the essay, exercises, grades, a calendar and messages. The teacher has submissions, grading, new activities with printed answer sheets, class reports and a record for each student. Open `portal/index.html` in a browser: there is nothing to install.
+`portal/` holds the platform the school will use, in Portuguese and English. Open `portal/index.html` in a browser: there is nothing to install. The menu under the name, at the top right, switches between the student and the teacher.
+
+| Student | Teacher |
+|---|---|
+| **Activities.** Prompt with supporting texts, plan, essay, versions compared word by word, comments and grade | **Activities.** Schedule, printed answer sheets, submissions with filters, messages to groups of students, export |
+| **Exercises.** Sentences from the student's own essays, checked by the same rules | **Review.** Queue, essay and rubric side by side; suggested comments to include, edit or discard; comment bank; the student's plan and history |
+| **Performance.** Points by criterion and marks in each essay | **Lesson.** What the class has in common, sentences for the board without names, pairs of students |
+| **Library, calendar, messages.** Eight short writing guides | **Digitization, students, reports, themes, criteria, settings.** Pages without a readable code, a record for each student, distribution by criterion, exam themes from 2010 to 2026, review rules on or off, record of actions |
 
 The class, the grades and the dates are fictional, and the comments labelled as language model are examples written for the demonstration. The review of the draft is real. `portal/engine.js` runs the rules of the Python package, and `portal/check_engine.py` compares the two on 6,564 essays: 3,047 marks, no difference.
 
-![The teacher's home page: drafts to grade, what the class has in common, and who has not handed in](docs/portal-teacher.png)
+![The teacher's review of an essay: the queue, the text with its marks, and the suggested comments](docs/portal-teacher.png)
 
 Accounts, storage and the reading of handwriting are part of the school setup and are not in this repository yet.
 
@@ -142,4 +149,4 @@ At Quanta Júnior, a student consultancy at Unicamp, I ran a training curriculum
 
 ## Licence
 
-MIT. Essay-BR is distributed by its authors under the MIT licence; please cite their paper (Marinho, Anchiêta and Moura, 2022, doi:10.5753/jidm.2022.2340). The fonts are Source Sans, Source Serif and Caveat in the portal, and Literata and Atkinson Hyperlegible Next in the offline tutor, all under the SIL Open Font License. The icons are from Lucide, under the ISC licence.
+MIT. Essay-BR is distributed by its authors under the MIT licence; please cite their paper (Marinho, Anchiêta and Moura, 2022, doi:10.5753/jidm.2022.2340). The fonts are Source Sans and Source Serif in the portal, and Literata and Atkinson Hyperlegible Next in the offline tutor, all under the SIL Open Font License. The icons are from Lucide, under the ISC licence.

@@ -8,21 +8,21 @@ Each essay takes about three weeks.
 
 | When | Who | What happens |
 |---|---|---|
-| Week 1, Monday | Teacher | Sets the theme and one or two criteria to focus on. Each student picks a goal and sees what it looks like in a finished sentence |
+| Week 1, Monday | Teacher | Sets the theme and one or two criteria to focus on. Each student plans the essay: thesis, two arguments, a source and the parts of the proposal |
 | Thursday | Student | Writes the first draft, on paper or typed |
 | The same day | Teacher | Scans the pile. The code on each sheet carries the student, the essay and the draft |
 | Next class | Student | Confirms the transcription |
 | Within a day | Crivo | Returns the marks on language and structure: one thing to change first, a question, the correction on request |
 | Week 2 | Student | Rewrites, and sees what was solved, what is still there and what is new |
 | By Friday | Teacher | Reads for the ideas, chooses the comments, and gives a ten-minute lesson on what the class has in common |
-| Week 3 | Student | Answers each comment with what they will do, hands in the final version, sees the points, chooses the next goal |
+| Week 3 | Student | Answers each comment with what they will do, hands in the final version, writes what changed and why, then sees the points |
 | The weeks after | Crivo | Brings back the student's own sentences as short practice |
 
 ### Three ways in
 
 1. **A printed sheet, in class.** This is the default. The exam is written by hand, every student can do it, and nobody needs a phone. Since January 2025, [Brazilian law](https://www2.camara.leg.br/legin/fed/lei/2025/lei-15100-13-janeiro-2025-796892-publicacaooriginal-174094-pl.html) allows phones in class only for teaching purposes, as directed by the staff.
 2. **A computer at school.**
-3. **At home**, typed or photographed.
+3. **At home**, typed.
 
 ### Handwriting
 
@@ -57,7 +57,7 @@ Suggested comments stay closed until the teacher says she has read the essay, so
 
 | Decision | Evidence |
 |---|---|
-| The student chooses a specific goal before writing | Specific goals: 0.70 on writing quality, in a [meta-analysis of 123 studies with adolescents](https://doi.org/10.1037/0022-0663.99.3.445) (Graham and Perin, 2007) |
+| Each essay has one or two criteria in focus, and the student plans it before writing | Specific goals: 0.70 on writing quality, in a [meta-analysis of 123 studies with adolescents](https://doi.org/10.1037/0022-0663.99.3.445) (Graham and Perin, 2007) |
 | Feedback says where to go, how it is going, and what comes next | [Hattie and Timperley, 2007](https://doi.org/10.3102/003465430298487) |
 | No praise, ranking or comparison with classmates | In [607 effects](https://doi.org/10.1037/0033-2909.119.2.254), more than a third of feedback interventions lowered performance, and results got worse as attention moved from the task to the self (Kluger and DeNisi, 1996) |
 | Comments first, points after the final version | Comments led to [better achievement and motivation than grades](https://doi.org/10.1080/01443410.2019.1659939) (Koenka et al., 2021) |
